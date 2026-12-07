@@ -38,7 +38,7 @@ $ grok-brief https://example.com/report
 - **Markdown or JSON** output, to stdout or `--out` a file.
 - **`--dry-run`**: see exactly what would be sent, and spend no tokens.
 - **No dependencies**: `urllib`, `html.parser`, `argparse`, `unittest`.
-- **Tested**: 82 unit tests, no network, no API key required.
+- **Tested**: 83 unit tests, no network, no API key required.
 
 ## Install
 
@@ -193,8 +193,9 @@ tests/
   one is a few hundred lines you can read in one sitting and predict.
 - **The model is told to use only the document.** No background knowledge, no
   invented numbers.
-- **Failures are loud and specific.** A 401 says the key is the problem, a 404
-  says the model name is, a 429 says rate limit — instead of a stack trace.
+- **Failures are loud and specific.** A 400 or 401 says the key is the
+  problem, a 404 says the model name is, a 429 says rate limit — instead of a
+  stack trace.
 - **Only chat completions is used**, the OpenAI-compatible endpoint. Newer Grok
   integrations may prefer the Responses API; swapping the request in `grok.py`
   is a small, local change.
